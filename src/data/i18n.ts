@@ -6,7 +6,10 @@ export const defaultLocale: Locale = 'en'
 
 export const localePaths: Record<Locale, string> = { en: '/', uk: '/uk' }
 export const localeLabels: Record<Locale, string> = { en: 'EN', uk: 'UA' }
-export const localeNames: Record<Locale, string> = { en: 'English', uk: 'Українська' }
+export const localeNames: Record<Locale, string> = {
+	en: 'English',
+	uk: 'Українська'
+}
 
 export function localeFromPath(pathname: string | null | undefined): Locale {
 	return pathname === '/uk' || pathname?.startsWith('/uk/') ? 'uk' : 'en'
@@ -72,7 +75,10 @@ const en = {
 	work: {
 		label: 'Selected work',
 		title: ['A selection of recent', 'product work.'],
-		intro: ['Built with care for the interface,', 'the system behind it, and the people using it.'],
+		intro: [
+			'Built with care for the interface,',
+			'the system behind it, and the people using it.'
+		],
 		view: 'View',
 		viewProject: 'View project',
 		source: 'Source',
@@ -95,7 +101,10 @@ const en = {
 				'Communication',
 				'Clear, proactive communication is one of my strongest qualities. I keep people informed, explain decisions simply, and make collaboration feel easy.'
 			],
-			['Longevity', 'Maintainable foundations that let teams move quickly long after launch.']
+			[
+				'Longevity',
+				'Maintainable foundations that let teams move quickly long after launch.'
+			]
 		]
 	},
 	reviews: {
@@ -123,7 +132,7 @@ const uk: Dictionary = {
 		description:
 			'Fullstack-інженер, який створює продумані та швидкі цифрові продукти на React, Next.js, Nest.js і TypeScript.'
 	},
-	loader: 'Завантажувати нічого, просто хизуюсь',
+	loader: 'Завантажувати нічого, просто видєлуюсь',
 	location: 'Україна · працюю по всьому світу',
 	availability: 'Відкритий до фрилансу та повної зайнятості',
 	nav: [
@@ -171,12 +180,21 @@ const uk: Dictionary = {
 		label: 'Стек',
 		title: 'Інструменти минають.',
 		accent: 'Гарні рішення лишаються.',
-		groups: ['Frontend', 'Backend', 'Стан / Дані', 'Анімація / UI', 'Інструменти']
+		groups: [
+			'Frontend',
+			'Backend',
+			'Стан / Дані',
+			'Анімація / UI',
+			'Інструменти'
+		]
 	},
 	work: {
 		label: 'Вибрані роботи',
 		title: ['Добірка нещодавніх', 'продуктових робіт.'],
-		intro: ['Створено з увагою до інтерфейсу,', 'системи за ним і людей, які ним користуються.'],
+		intro: [
+			'Створено з увагою до інтерфейсу,',
+			'системи за ним і людей, які ним користуються.'
+		],
 		view: 'Переглянути',
 		viewProject: 'Переглянути проєкт',
 		source: 'Код',
