@@ -95,7 +95,7 @@ export function Header() {
 			</nav>
 			<div className='header-actions'>
 				<LanguageSwitch />
-				<a className='header-contact' href={`mailto:${site.email}`}>
+				<a className='header-contact' href='#contact'>
 					<FlipText>{t.header.contact}</FlipText> <Arrow />
 				</a>
 			</div>

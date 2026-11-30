@@ -143,7 +143,7 @@ const uk: Dictionary = {
 		{ label: 'Контакти', href: '#contact' }
 	],
 	header: {
-		contact: 'Поговорімо',
+		contact: 'Поговоримо?',
 		backToTop: 'нагору',
 		openMenu: 'Відкрити меню',
 		closeMenu: 'Закрити меню',
