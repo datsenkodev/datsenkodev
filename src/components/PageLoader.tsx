@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 const HOLD_DURATION = 500
 const EXIT_DURATION = 700
 
-export function PageLoader() {
+export function PageLoader({ text }: { text: string }) {
 	const [visible, setVisible] = useState(true)
 
 	useEffect(() => {
@@ -29,7 +29,7 @@ export function PageLoader() {
 
 	return (
 		<div className='page-loader' role='status' aria-live='polite'>
-			<p>There&apos;s nothing to load, just flexin&apos;</p>
+			<p>{text}</p>
 		</div>
 	)
 }

@@ -1,18 +1,26 @@
-import { site } from '@data/site'
+'use client'
+
 import { Arrow } from './Arrow'
+import { useLocale } from './LocaleProvider'
 import { ScrollToTop } from './ScrollToTop'
 
 export function Footer() {
+	const { t } = useLocale()
+
 	return (
 		<footer className='footer'>
 			<p>
-				© {new Date().getFullYear()} {site.name}
+				© {new Date().getFullYear()} {t.name}
 			</p>
 			<p className='status'>
 				<span aria-hidden='true' />
-				<strong>{site.availability}</strong>
+				<strong>{t.availability}</strong>
 			</p>
-			<ScrollToTop className='footer-top' label='Back to top' suffix={<Arrow direction='up' />} />
+			<ScrollToTop
+				className='footer-top'
+				label={t.footer.backToTop}
+				suffix={<Arrow direction='up' />}
+			/>
 		</footer>
 	)
 }

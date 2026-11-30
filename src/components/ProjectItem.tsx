@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import type { Project } from '@data/projects'
 import { Arrow } from './Arrow'
 import { FlipText } from './FlipText'
+import { useLocale } from './LocaleProvider'
 
 export function ProjectItem({
 	project,
@@ -11,6 +12,7 @@ export function ProjectItem({
 	project: Project
 	position: number
 }) {
+	const { locale, t } = useLocale()
 	const projectRatio = project.image.width / project.image.height
 	const visualStyle = {
 		'--project-ratio': projectRatio,
@@ -25,11 +27,11 @@ export function ProjectItem({
 				href={project.url ?? project.github}
 				target='_blank'
 				rel='noreferrer'
-				aria-label={`View ${project.title}`}
+				aria-label={`${t.work.view} ${project.title}`}
 			>
 				<Image
 					src={project.image}
-					alt={project.imageAlt}
+					alt={project.imageAlt[locale]}
 					sizes='(max-width: 767px) 100vw, 65vw'
 				/>
 				<span className='project-cover' aria-hidden='true'>
@@ -40,7 +42,7 @@ export function ProjectItem({
 						fill
 						sizes='(max-width: 767px) 0px, 65vw'
 					/>
-					<span className='project-cover-hint'>Hover to reveal</span>
+					<span className='project-cover-hint'>{t.work.hoverHint}</span>
 				</span>
 			</a>
 			<div className='project-copy'>
@@ -50,8 +52,8 @@ export function ProjectItem({
 					<span>{project.year}</span>
 				</div>
 				<h3>{project.title}</h3>
-				<p>{project.description}</p>
-				<ul aria-label='Technology stack'>
+				<p>{project.description[locale]}</p>
+				<ul aria-label={t.work.stack}>
 					{project.stack.map(item => (
 						<li key={item}>{item}</li>
 					))}
@@ -59,12 +61,12 @@ export function ProjectItem({
 				<div className='project-links'>
 					{project.url && (
 						<a href={project.url} target='_blank' rel='noreferrer'>
-							<FlipText>View project</FlipText> <Arrow />
+							<FlipText>{t.work.viewProject}</FlipText> <Arrow />
 						</a>
 					)}
 					{project.github && (
 						<a href={project.github} target='_blank' rel='noreferrer'>
-							<FlipText>Source</FlipText> <Arrow />
+							<FlipText>{t.work.source}</FlipText> <Arrow />
 						</a>
 					)}
 				</div>
